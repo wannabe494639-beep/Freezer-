@@ -1,19 +1,23 @@
-# Freezer
+# Freezer 2.44.0
 
-Native Windows gaming companion built with C# and WinForms.
+Native Windows-App mit C# und WinForms.
 
-## Windows download
+[Windows herunterladen](https://github.com/wannabe494639-beep/Freezer-/releases/latest/download/Freezer-latest.exe) · [Releases und Quellcode](https://github.com/wannabe494639-beep/Freezer-/releases/latest) · [Website](https://freezer-boost-hub.base44.app/#download)
 
-The website and Freezer updater use the stable latest-release asset:
+Windows ist verfügbar. Linux und macOS sind für spätere Versionen geplant.
 
-https://github.com/wannabe494639-beep/Freezer-/releases/latest/download/Freezer-latest.exe
+## Neu in 2.44.0
+- Zentrale Wiederherstellung mit gesicherten Ausgangswerten.
+- Gaming-Sitzung mit Vorschau, Fadenkreuz-Zuweisung und Rückweg nach Spielende.
+- Framezeit-Verlauf, Vergleichskontext und messwertbasierte Empfehlungen.
+- Fadenkreuz-Galerie mit Favoriten, Import/Export und Monitor-Identifikation.
+- Dunkle runde Auswahlfelder und feste Aktionsleiste.
+- Optionaler Download mit SHA-256-Prüfung sowie nativer EXE-Austausch mit Sicherung und Startbestätigung.
 
-Versioned installers and source archives are published at:
+[Details, Prüfungen und Einschränkungen](RELEASE-2.44.0.md)
 
-https://github.com/wannabe494639-beep/Freezer-/releases
+## Quellcode und Build
+Das vollständige Quellarchiv liegt unter `source/Freezer-2.44.0-Source.zip`. Entpacken, `build.ps1` ausführen; `test244.ps1` enthält die isolierten Prüfungen. Die App nutzt Windows mit .NET Framework.
 
-## Releases
-
-Windows releases are built by GitHub Actions from the matching source archive in `source/`. Create a branch named `release/vX.Y.Z` containing `source/Freezer-X.Y.Z-Source.zip`; the workflow builds the executable and publishes the versioned EXE, stable `Freezer-latest.exe`, and source ZIP as release assets.
-
-The current source is Windows-only. Linux and macOS support may be added in later versions.
+## Künftige Releases
+Das passende Quellarchiv zuerst committen. Ein Branch `release/vX.Y.Z` mit dem Archiv startet GitHub Actions. Der Workflow kompiliert und prüft das Paket, bevor er versionierte EXE, `Freezer-latest.exe`, SHA-256-Datei und Source-ZIP veröffentlicht. Die Website ermittelt das neueste Release automatisch.

@@ -30,6 +30,8 @@ jobs:
           Expand-Archive -LiteralPath $archive -DestinationPath $sourceDir -Force
           Push-Location $sourceDir
           & (Join-Path $sourceDir 'build.ps1')
+          & (Join-Path $sourceDir 'test244.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Freezer release checks failed.' }
           Pop-Location
           $exe = Join-Path $sourceDir "dist/Freezer-$version.exe"
           $latestExe = Join-Path $sourceDir "dist/Freezer-latest.exe"
@@ -43,6 +45,9 @@ jobs:
           "FREEZER_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "FREEZER_LATEST_EXE=$latestExe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "FREEZER_SOURCE=$source" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "FREEZER_SHA=$exe.sha256" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $releaseNotes = Join-Path $sourceDir "RELEASE-$version.md"
+          "FREEZER_NOTES=$releaseNotes" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Publish versioned files and stable website download
         env:
@@ -53,7 +58,7 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             $releaseArgs = @(
               'release', 'upload', $env:FREEZER_TAG,
-              $env:FREEZER_EXE, $env:FREEZER_LATEST_EXE, $env:FREEZER_SOURCE,
+              $env:FREEZER_EXE, $env:FREEZER_LATEST_EXE, $env:FREEZER_SOURCE, $env:FREEZER_SHA,
               '--repo', $env:GITHUB_REPOSITORY,
               '--clobber'
             )
@@ -61,11 +66,11 @@ jobs:
           } else {
             $releaseArgs = @(
               'release', 'create', $env:FREEZER_TAG,
-              $env:FREEZER_EXE, $env:FREEZER_LATEST_EXE, $env:FREEZER_SOURCE,
+              $env:FREEZER_EXE, $env:FREEZER_LATEST_EXE, $env:FREEZER_SOURCE, $env:FREEZER_SHA,
               '--repo', $env:GITHUB_REPOSITORY,
               '--title', "Freezer $env:FREEZER_VERSION",
               '--target', $env:GITHUB_SHA,
-              '--generate-notes'
+              '--notes-file', $env:FREEZER_NOTES
             )
             gh @releaseArgs
           }
